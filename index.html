@@ -224,6 +224,12 @@
       .mag-page .page-inner{padding:20px 20px 25px}
       .reader-scroll .page-cover .cover-content{bottom:7%}
     }
+    .case-grid figure,.material-gallery figure{margin:0;min-width:0}
+    .case-grid figure figcaption,.material-gallery figcaption{font-size:10px;color:var(--muted);line-height:1.4;padding:5px 0 8px}
+    .material-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+    .material-gallery svg{display:block;width:100%;height:auto;background:#e9e1d4}
+    .photo-failed{object-fit:contain!important;background:#e9e1d4!important;opacity:1!important;cursor:default!important}
+    .photo-status{font-size:10px;line-height:1.4;color:var(--muted)}
   </style>
 </head>
 <body>
@@ -329,9 +335,9 @@
           <h2 class="page-title">Light as Cloud</h2>
           <p class="page-subtitle">OMA × OPPLE · Light + Building 2026 · Frankfurt</p>
           <img class="case-hero" src="https://cdn.sanity.io/images/5azy6oei/production/c9064417fa5af14a8e4c7987813dbfce7ac35304-9504x6336.jpg?fm=jpg&q=80&w=1100" alt="OMA Light as Cloud 半透蓝色发光拱廊">
-          <div class="case-caption">项目图像：OMA 项目页面 / 作品图像。项目已完成，2026年 Light + Building 展会呈现。</div>
+          <div class="case-caption">蓝色拱廊：OMA 官网。下方为 OPPLE 新闻稿与 World-Architects 的项目照片；原始图片若不可用，显示本地提示图。</div>
           <div class="case-grid">
-            <img src="https://storage.googleapis.com/mmstudio-images/gallery/fxMuSnFxFqNVoUf31s8eUqECvCp2/89186006-1773664998-1.jpg" alt="半透顶面和弧形座椅的空间" loading="lazy">
+            <figure><img src="https://ml.globenewswire.com/Resource/Download/5875c4a7-84f0-46bd-bb36-2b4bf3afb073/opple-lighting-launches-oll-s-global-debut-at-light-building-2026.jpg" alt="光之云展亭外部整体结构" loading="lazy"><figcaption>整体结构 · OPPLE 新闻稿</figcaption></figure><figure><img src="https://www.world-architects.com/images/DynamicPage/49/15/89/f9e985fb6d3f4d9fb4001175041af8f3/f9e985fb6d3f4d9fb4001175041af8f3.6e7b65d0.jpg" alt="暖光半透拱廊细节" loading="lazy"><figcaption>半透拱廊 · World-Architects</figcaption></figure>
             
           </div>
           <div class="case-copy">
@@ -355,7 +361,7 @@
               <img src="https://design.museaward.com/upload/entry/files/ME236965/small/17591789729207.png" alt="Nespresso The Vernal Hall 岭南快闪展亭">
               <div class="case-caption">The Vernal Hall — Nespresso / WAARCHI STUDIO</div>
               <div class="case-copy"><strong>方圆秩序 × 模块化</strong><br>从岭南厅堂、门廊与庭院提取空间秩序，以方形体块与圆形结构组织体验路线。标准化模块支持拆装和跨场地重组。</div>
-              <a class="source-link" href="https://design.museaward.com/winners-info.php?id=41902" target="_blank" rel="noopener">MUSE 项目档案</a>
+              <a class="source-link" href="https://design.museaward.com/winners-info.php?id=41902" target="_blank" rel="noopener">MUSE 项目档案</a> <a class="source-link" href="https://thelondondesignawards.com/winner-info.php?id=10372" target="_blank" rel="noopener">更多项目图与细节</a>
             </div>
             <div>
               <img src="https://res.onsiteclub.com/c57dc3c6dc0742b09d97b4aaea93cff8.jpg" alt="Fabrique 上海 IFC 羊羊假日雪屋快闪全景">
@@ -369,7 +375,7 @@
             <img src="https://res.onsiteclub.com/d076270a428d440ba9675e95a4c3daee.jpg" alt="Fabrique 雪屋弧形入口与内部陈列" loading="lazy">
             <img src="https://res.onsiteclub.com/6831cffa1238417d869f89c295b99606.jpg" alt="Fabrique 羊主题雕塑与雪景球细节" loading="lazy">
           </div>
-          <div class="case-caption">Fabrique 项目图像来自 OnsiteClub 页面。该页面注明文字为 AI 编辑，故此处仅引用页面可见的项目名称、日期、地点及现场图片，制作细节未独立核验。</div>
+          <div class="case-caption">原始案例图链接来自 MUSE 与 OnsiteClub；当前未能独立确认所有图片可直接访问或取得高清版本。若原图加载失败，将显示明确提示，请点击对应案例原文查看。</div>
           <div class="page-bottom"><span>DESIGN FIELD NOTES</span><span>03 / 04</span></div>
         </div>
       </section>
@@ -379,7 +385,7 @@
           <div class="page-topline"><span>03 / DESIGN INDEX</span><span>MATERIAL & IDEAS</span></div>
           <h2 class="page-title">材料索引与设计转化</h2>
           <p class="page-subtitle">把材料价格作为方案阶段的尺度感，不把杂志变成报价单。</p>
-          <table class="price-table">
+          <div class="material-gallery"><figure><svg viewBox="0 0 800 500" role="img" aria-label="透光灯膜工艺示意"><use href="assets/vol-01/illustrations.svg#membrane"/></svg><figcaption>透光灯膜</figcaption></figure><figure><svg viewBox="0 0 800 500" role="img" aria-label="半透亚克力工艺示意"><use href="assets/vol-01/illustrations.svg#acrylic"/></svg><figcaption>半透亚克力</figcaption></figure><figure><svg viewBox="0 0 800 500" role="img" aria-label="冲孔铝板背光工艺示意"><use href="assets/vol-01/illustrations.svg#perforated"/></svg><figcaption>冲孔铝板背光</figcaption></figure></div><div class="case-caption">原创工艺示意图，非实物照片。</div><table class="price-table">
             <thead><tr><th>典型构件</th><th>参考造价</th></tr></thead>
             <tbody>
               <tr><td>定制灯膜天花</td><td>约 1800 元/㎡</td></tr>
@@ -390,31 +396,8 @@
           <p class="price-note">来源：南航2026–2028年度全国展览展示综合服务采购文件中的不含税单价限价。该数据为采购限价参考，不等同于深圳市场成交均价。<a href="https://www.gdebidding.com/nhzcgg/203724.jhtml" target="_blank" rel="noopener" style="text-decoration:underline">查看采购文件 ↗</a></p>
           <div class="divider"></div>
           <div class="section-kicker">ORIGINAL DESIGN TRANSLATION</div>
-          <h3 style="font:normal 25px var(--serif);margin:9px 0">新春半透廊架 · 概念草图</h3>
-          <div class="concept-box">
-            <svg viewBox="0 0 620 330" role="img" aria-label="模块化新春半透廊架概念草图">
-              <defs>
-                <linearGradient id="screen" x1="0" x2="1"><stop offset="0" stop-color="#d7c9b3" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity=".82"/></linearGradient>
-                <linearGradient id="gold" x1="0" x2="1"><stop offset="0" stop-color="#8f7049"/><stop offset=".5" stop-color="#d0b486"/><stop offset="1" stop-color="#9d7b4f"/></linearGradient>
-              </defs>
-              <path d="M42 273 L580 273" stroke="#9b8b77" stroke-width="2"/>
-              <path d="M75 270 L75 96 Q75 60 110 60 L505 60 Q540 60 540 96 L540 270" fill="none" stroke="url(#gold)" stroke-width="8"/>
-              <path d="M126 270 L126 116 Q126 91 151 91 L464 91 Q489 91 489 116 L489 270" fill="url(#screen)" stroke="#b79b72" stroke-width="3"/>
-              <path d="M180 270 L180 135 Q180 116 199 116 L416 116 Q435 116 435 135 L435 270" fill="none" stroke="#c4aa83" stroke-width="3" stroke-dasharray="4 5"/>
-              <path d="M75 150 Q150 125 210 150 T345 150 T540 150" fill="none" stroke="#c3a77d" stroke-width="2" opacity=".7"/>
-              <path d="M75 195 Q150 170 210 195 T345 195 T540 195" fill="none" stroke="#c3a77d" stroke-width="2" opacity=".55"/>
-              <path d="M305 60 L305 28" stroke="#9d7b4f" stroke-width="2"/>
-              <path d="M283 28 Q305 3 327 28 Q305 53 283 28Z" fill="#b88c54"/>
-              <path d="M294 29 L316 29 M305 8 L305 48" stroke="#f4e6c9" stroke-width="1.5"/>
-              <path d="M90 220 q14 -15 28 0 q-14 15 -28 0 M102 220 q14 -15 28 0" fill="none" stroke="#b88c54" stroke-width="2"/>
-              <path d="M495 220 q14 -15 28 0 q-14 15 -28 0 M507 220 q14 -15 28 0" fill="none" stroke="#b88c54" stroke-width="2"/>
-              <path d="M245 273 L245 235 L365 235 L365 273" fill="none" stroke="#a88a62" stroke-width="3"/>
-              <ellipse cx="305" cy="235" rx="60" ry="10" fill="#d9c9ae" stroke="#a88a62" stroke-width="2"/>
-              <text x="305" y="310" fill="#81776a" font-size="12" text-anchor="middle" letter-spacing="2">MODULAR FRAME / TRANSLUCENT SCREEN / WARM LIGHT</text>
-            </svg>
-            <div class="concept-label">概念示意 · 香槟金模块框架 + 半透屏风 + 中央灯笼 + 平面祥云。非实际施工图。</div>
-          </div>
-          <div class="case-copy"><strong>设计转化：</strong>用轻型金属框架建立空间骨架，半透屏风形成前后层次，灯笼作为视觉中心，平面祥云控制在边缘点缀。适合新春中庭、品牌迎宾区与可巡展的节庆装置。</div>
+          <h3 style="font:normal 25px var(--serif);margin:9px 0">新春半透廊架 · 空间示意</h3>
+          <div class="concept-box"><svg viewBox="0 0 800 500" role="img" aria-label="原创新中式廊架矢量空间示意"><use href="assets/vol-01/illustrations.svg#concept"/></svg><div class="concept-label">原创矢量空间示意 · 非实景、非照片级渲染。</div></div><div class="case-copy"><strong>设计转化：</strong>用轻型金属框架建立空间骨架，半透屏风形成前后层次，灯笼作为视觉中心，平面祥云控制在边缘点缀。适合新春中庭、品牌迎宾区与可巡展的节庆装置。</div>
           <div class="divider"></div>
           <div class="case-copy"><strong>本期整体项目造价：</strong>以上三个案例均未找到可直接比较的完整制作总价，因此不提供推测性总额。</div>
           <div class="page-bottom"><span>DESIGN FIELD NOTES</span><span>04 / 04</span></div>
@@ -488,8 +471,14 @@
     const photo=document.createElement('dialog');photo.className='photo-view';photo.innerHTML='<img alt=""><button aria-label="关闭图片">×</button>';document.body.append(photo);
     photo.querySelector('button').addEventListener('click',()=>photo.close());
     photo.addEventListener('click',e=>{if(e.target===photo.querySelector('img'))photo.close()});
-    document.querySelectorAll('.mag-page img').forEach(img=>{img.addEventListener('click',()=>{if(!img.naturalWidth)return;photo.querySelector('img').src=img.currentSrc||img.src;photo.querySelector('img').alt=img.alt;photo.showModal()})});
-    document.querySelectorAll('img').forEach(img=>img.addEventListener('error',()=>{img.style.opacity='0';img.parentElement.style.backgroundColor='#e9e2d6'}));
+    document.querySelectorAll('.mag-page img').forEach(img=>{img.addEventListener('click',()=>{if(!img.naturalWidth||img.classList.contains('photo-failed'))return;photo.querySelector('img').src=img.currentSrc||img.src;photo.querySelector('img').alt=img.alt;photo.showModal()})});
+    // Never leave a failed external image as a blank slot. The fallback is local and has an inline last resort.
+    const fallbackURL=new URL('assets/vol-01/illustrations.svg',document.baseURI).href;
+    const emergencySVG='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500"><rect width="800" height="500" fill="#e9e1d4"/><text x="400" y="245" text-anchor="middle" font-size="24" fill="#665847">原始图片暂不可用</text><text x="400" y="285" text-anchor="middle" font-size="16" fill="#81776a">请查看项目原始链接</text></svg>');
+    function recoverPhoto(img){if(!img.getAttribute('src')||img.closest('.photo-view'))return;const n=Number(img.dataset.failCount||0);if(n>=2)return;img.dataset.failCount=String(n+1);img.dataset.originalSrc=img.dataset.originalSrc||img.src;img.alt='原始图片暂不可用，请查看项目来源';img.classList.add('photo-failed');img.style.opacity='1';img.removeAttribute('srcset');img.src=n===0?fallbackURL:emergencySVG}
+    document.addEventListener('error',e=>{if(e.target instanceof HTMLImageElement)recoverPhoto(e.target)},true);
+    document.querySelectorAll('img[src]').forEach(img=>{if(img.complete&&!img.naturalWidth)recoverPhoto(img)});
+    document.addEventListener('load',e=>{if(e.target instanceof HTMLImageElement&&!e.target.src.includes('illustrations.svg')&&!e.target.src.startsWith('data:image/svg+xml')){e.target.classList.remove('photo-failed');e.target.dataset.failCount='0'}},true);
     loadIssues();if(location.hash==='#vol-01')openFirstIssue();
   </script>
 </body>
