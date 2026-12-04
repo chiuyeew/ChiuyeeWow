@@ -230,6 +230,11 @@
     .material-gallery svg{display:block;width:100%;height:auto;background:#e9e1d4}
     .photo-failed{object-fit:contain!important;background:#e9e1d4!important;opacity:1!important;cursor:default!important}
     .photo-status{font-size:10px;line-height:1.4;color:var(--muted)}
+    .material-gallery img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#e9e1d4}
+    .material-gallery .reference-photo{display:block;position:relative}
+    .reference-label{display:block;font-size:9px;line-height:1.5;color:#886d48;margin-top:5px;text-decoration:underline}
+    .material-gallery figcaption{font-size:10px;line-height:1.5}
+    .reference-photo img{cursor:pointer}
   </style>
 </head>
 <body>
@@ -335,9 +340,9 @@
           <h2 class="page-title">Light as Cloud</h2>
           <p class="page-subtitle">OMA × OPPLE · Light + Building 2026 · Frankfurt</p>
           <img class="case-hero" src="https://cdn.sanity.io/images/5azy6oei/production/c9064417fa5af14a8e4c7987813dbfce7ac35304-9504x6336.jpg?fm=jpg&q=80&w=1100" alt="OMA Light as Cloud 半透蓝色发光拱廊">
-          <div class="case-caption">蓝色拱廊：OMA 官网。下方为 OPPLE 新闻稿与 World-Architects 的项目照片；原始图片若不可用，显示本地提示图。</div>
+          <div class="case-caption">蓝色拱廊：OMA 官网。下方为 OPPLE 新闻稿的项目照片；原始图片若不可用，显示本地提示图。</div>
           <div class="case-grid">
-            <figure><img src="https://ml.globenewswire.com/Resource/Download/5875c4a7-84f0-46bd-bb36-2b4bf3afb073/opple-lighting-launches-oll-s-global-debut-at-light-building-2026.jpg" alt="光之云展亭外部整体结构" loading="lazy"><figcaption>整体结构 · OPPLE 新闻稿</figcaption></figure><figure><img src="https://www.world-architects.com/images/DynamicPage/49/15/89/f9e985fb6d3f4d9fb4001175041af8f3/f9e985fb6d3f4d9fb4001175041af8f3.6e7b65d0.jpg" alt="暖光半透拱廊细节" loading="lazy"><figcaption>半透拱廊 · World-Architects</figcaption></figure>
+            <figure><img src="https://ml.globenewswire.com/Resource/Download/5875c4a7-84f0-46bd-bb36-2b4bf3afb073/opple-lighting-launches-oll-s-global-debut-at-light-building-2026.jpg" alt="光之云展亭外部整体结构" loading="lazy"><figcaption>整体结构 · OPPLE 新闻稿</figcaption></figure><figure><img src="https://barchart-news-media-prod.aws.barchart.com/BCPR/4f79f880c5c6c624fcaf41143722fa27/0e86eeb64db3bddafd83c2d9f7869fbc.jpg" alt="白色半透拱廊与灯光细节" loading="lazy"><figcaption>半透拱廊 · OPPLE 新闻稿</figcaption></figure>
             
           </div>
           <div class="case-copy">
@@ -385,7 +390,7 @@
           <div class="page-topline"><span>03 / DESIGN INDEX</span><span>MATERIAL & IDEAS</span></div>
           <h2 class="page-title">材料索引与设计转化</h2>
           <p class="page-subtitle">把材料价格作为方案阶段的尺度感，不把杂志变成报价单。</p>
-          <div class="material-gallery"><figure><svg viewBox="0 0 800 500" role="img" aria-label="透光灯膜工艺示意"><use href="assets/vol-01/illustrations.svg#membrane"/></svg><figcaption>透光灯膜</figcaption></figure><figure><svg viewBox="0 0 800 500" role="img" aria-label="半透亚克力工艺示意"><use href="assets/vol-01/illustrations.svg#acrylic"/></svg><figcaption>半透亚克力</figcaption></figure><figure><svg viewBox="0 0 800 500" role="img" aria-label="冲孔铝板背光工艺示意"><use href="assets/vol-01/illustrations.svg#perforated"/></svg><figcaption>冲孔铝板背光</figcaption></figure></div><div class="case-caption">原创工艺示意图，非实物照片。</div><table class="price-table">
+          <div class="material-gallery"><figure><a class="reference-photo" href="https://archipro.com.au/project/6-hassall-street-parramatta-australia-barrisol" target="_blank" rel="noopener"><img src="https://archipro.com.au/images/cdn-images/width%3D3840%2Cquality%3D80/images/s1/project/commercial-interiors/Barrisol-Hassal-St-Parramatta-7-standard-scale-200x.jpg/eyJlZGl0cyI6W3sidHlwZSI6InpwY2YiLCJvcHRpb25zIjp7ImJveFdpZHRoIjoyODgwLCJib3hIZWlnaHQiOjE4NTYsImNvdmVyIjp0cnVlLCJ6b29tV2lkdGgiOjI4ODAsInNjcm9sbFBvc1giOjUwLCJzY3JvbGxQb3NZIjo1MCwiYmFja2dyb3VuZCI6InJnYigxNTEsMTU2LDE2MikiLCJmaWx0ZXIiOjB9fSx7InR5cGUiOiJmbGF0dGVuIiwib3B0aW9ucyI6eyJiYWNrZ3JvdW5kIjoiI2ZmZmZmZiJ9fV0sInF1YWxpdHkiOjg3LCJ0b0Zvcm1hdCI6ImpwZyJ9" alt="透光灯膜参考照片" loading="lazy"><span class="reference-label">查看原始工艺图片 ↗</span></a><figcaption><strong>透光灯膜</strong><br>均匀发光的张拉膜天花</figcaption></figure><figure><a class="reference-photo" href="https://ausignpro.com.au/products/light-box-illuminated-signs.html" target="_blank" rel="noopener"><img src="https://ausignpro.com.au/sign%20pictures/Light%20Boxes-Square/light-box-with-led-side-lighting.jpg" alt="半透亚克力灯箱参考照片" loading="lazy"><span class="reference-label">查看原始工艺图片 ↗</span></a><figcaption><strong>半透亚克力灯箱</strong><br>乳白亚克力面板与侧置LED</figcaption></figure><figure><a class="reference-photo" href="https://vallenacp.en.made-in-china.com/product/lCbJZOAjQWVK/China-Powder-Coating-Metal-Facade-Board-Aluminum-Caved-Panel.html" target="_blank" rel="noopener"><img src="https://image.made-in-china.com/202f0j00UVprYNvtJyqu/Powder-Coating-Metal-Facade-Board-Aluminum-Caved-Panel.webp" alt="冲孔铝板背光参考照片" loading="lazy"><span class="reference-label">查看原始工艺图片 ↗</span></a><figcaption><strong>冲孔铝板背光</strong><br>穿孔金属背光效果，非完整构造样板</figcaption></figure></div><div class="case-caption">实物参考来源：ArchiPro / Barrisol、Ausignpro、供应商产品页面。示例只用于区分视觉工艺，不代表报价表中的特定供应商；第三图仅示范冲孔金属透光效果，内部亚克力层未由照片证实。原站若限制图片加载，请点击照片区域查看来源。</div><table class="price-table">
             <thead><tr><th>典型构件</th><th>参考造价</th></tr></thead>
             <tbody>
               <tr><td>定制灯膜天花</td><td>约 1800 元/㎡</td></tr>
@@ -471,7 +476,7 @@
     const photo=document.createElement('dialog');photo.className='photo-view';photo.innerHTML='<img alt=""><button aria-label="关闭图片">×</button>';document.body.append(photo);
     photo.querySelector('button').addEventListener('click',()=>photo.close());
     photo.addEventListener('click',e=>{if(e.target===photo.querySelector('img'))photo.close()});
-    document.querySelectorAll('.mag-page img').forEach(img=>{img.addEventListener('click',()=>{if(!img.naturalWidth||img.classList.contains('photo-failed'))return;photo.querySelector('img').src=img.currentSrc||img.src;photo.querySelector('img').alt=img.alt;photo.showModal()})});
+    document.querySelectorAll('.mag-page img').forEach(img=>{img.addEventListener('click',()=>{if(img.closest('a')||!img.naturalWidth||img.classList.contains('photo-failed'))return;photo.querySelector('img').src=img.currentSrc||img.src;photo.querySelector('img').alt=img.alt;photo.showModal()})});
     // Never leave a failed external image as a blank slot. The fallback is local and has an inline last resort.
     const fallbackURL=new URL('assets/vol-01/illustrations.svg',document.baseURI).href;
     const emergencySVG='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500"><rect width="800" height="500" fill="#e9e1d4"/><text x="400" y="245" text-anchor="middle" font-size="24" fill="#665847">原始图片暂不可用</text><text x="400" y="285" text-anchor="middle" font-size="16" fill="#81776a">请查看项目原始链接</text></svg>');
