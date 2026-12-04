@@ -155,6 +155,28 @@
       .case-split img{aspect-ratio:16/9}
     }
     @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+    /* Mobile reader: one viewport minimum, longer pages stay readable. */
+    .reader{height:100dvh;bottom:auto}
+    .reader-bar{height:calc(58px + env(safe-area-inset-top, 0px));padding-top:env(safe-area-inset-top, 0px)}
+    .reader-scroll{position:absolute;inset:calc(58px + env(safe-area-inset-top, 0px)) 0 0;height:auto;padding:0;scroll-snap-type:y proximity}
+    .mag-page,.page-cover{min-height:calc(100dvh - 58px - env(safe-area-inset-top, 0px));height:auto;margin-bottom:0;scroll-snap-stop:normal}
+    .page-inner{padding-bottom:calc(30px + env(safe-area-inset-bottom, 0px))}
+    .reader-controls{bottom:calc(16px + env(safe-area-inset-bottom, 0px))}
+    .mag-page img{cursor:zoom-in}
+    .photo-view{border:0;background:#171613;color:white;padding:0;width:100%;height:100%;max-width:none;max-height:none;position:fixed;inset:0}
+    .photo-view[open]{display:grid;place-items:center}
+    .photo-view img{width:100%;height:100%;object-fit:contain}
+    .photo-view button{position:absolute;top:calc(15px + env(safe-area-inset-top, 0px));right:16px;background:#292720;color:white;border:1px solid #ddd;border-radius:50%;width:42px;height:42px;font-size:23px}
+    @media(max-width:700px){
+      .reader-bar{height:calc(52px + env(safe-area-inset-top, 0px))}
+      .reader-scroll{inset:calc(52px + env(safe-area-inset-top, 0px)) 0 0}
+      .mag-page,.page-cover{height:auto;min-height:calc(100dvh - 52px - env(safe-area-inset-top, 0px))}
+      .case-copy{font-size:12px;line-height:1.7}
+      .reader-controls{display:none}
+      .brand{gap:8px;font-size:11px}
+      .hero h1{font-size:clamp(43px,13vw,58px)}
+    }
   </style>
 </head>
 <body>
@@ -204,7 +226,7 @@
       </div>
       <div class="archive-grid" id="issueGrid">
         <article class="issue-card" data-tags="半透材质 灯光 品牌快闪 商业美陈 新中式">
-          <button style="display:block;width:100%;padding:0;border:0;background:none;text-align:left" onclick="openReader()" aria-label="打开第一期杂志">
+          <button style="display:block;width:100%;padding:0;border:0;background:none;text-align:left" onclick="openFirstIssue()" aria-label="打开第一期杂志">
             <div class="issue-cover">
               <img src="https://cdn.sanity.io/images/5azy6oei/production/c9064417fa5af14a8e4c7987813dbfce7ac35304-9504x6336.jpg?fm=jpg&q=80&w=700" alt="半透发光空间封面" loading="lazy">
               <span class="issue-cover-label">01 / LIGHT AS SPACE</span>
@@ -268,7 +290,7 @@
           <div class="case-caption">项目图像：OMA 项目页面 / 作品图像。项目已完成，2026年 Light + Building 展会呈现。</div>
           <div class="case-grid">
             <img src="https://storage.googleapis.com/mmstudio-images/gallery/fxMuSnFxFqNVoUf31s8eUqECvCp2/89186006-1773664998-1.jpg" alt="半透顶面和弧形座椅的空间" loading="lazy">
-            <img src="https://www.alighting.com/upload/2026/03/opp-light-cloud-oma-pavilion.jpg" alt="欧普照明 Light as Cloud 展台" loading="lazy" onerror="this.style.display='none'">
+            
           </div>
           <div class="case-copy">
             <p><strong>设计观察</strong>：半透织物不再只是装饰表皮，而成为连续的空间边界。内部灯光透过织物漫射，让观众进入一组连续的光环境，而不是面对独立产品展柜。</p>
@@ -368,23 +390,61 @@
     const pageCount = document.getElementById('pageCount');
     const saveBtn = document.getElementById('saveBtn');
     let currentPage = 0;
-    function openReader(){reader.classList.add('open');reader.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';scrollBox.scrollTop=0;currentPage=0;updatePage();updateSave();setTimeout(()=>document.getElementById('readerHint').style.opacity='1',100);setTimeout(()=>document.getElementById('readerHint').style.opacity='0',2600)}
+    function openReader(){if(window.latestIssue && window.latestIssue.id!=='vol-01'){location.href=window.latestIssue.url;return;}openFirstIssue()}
+    function openFirstIssue(){reader.classList.add('open');reader.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';scrollBox.scrollTop=0;currentPage=0;updatePage();updateSave();setTimeout(()=>document.getElementById('readerHint').style.opacity='1',100);setTimeout(()=>document.getElementById('readerHint').style.opacity='0',2600)}
     function closeReader(){reader.classList.remove('open');reader.setAttribute('aria-hidden','true');document.body.style.overflow='';}
     function updatePage(){pageCount.textContent=String(currentPage+1).padStart(2,'0')+' / '+String(pages.length).padStart(2,'0')}
     function goToPage(i){currentPage=Math.max(0,Math.min(pages.length-1,i));pages[currentPage].scrollIntoView({behavior:'smooth',block:'start'});updatePage()}
     function nextPage(){goToPage(currentPage+1)}
     function prevPage(){goToPage(currentPage-1)}
-    scrollBox.addEventListener('scroll',()=>{let best=0,dist=Infinity;pages.forEach((p,i)=>{const d=Math.abs(p.getBoundingClientRect().top-58);if(d<dist){dist=d;best=i}});currentPage=best;updatePage()},{passive:true});
+    scrollBox.addEventListener('scroll',()=>{let best=0,dist=Infinity;pages.forEach((p,i)=>{const d=Math.abs(p.getBoundingClientRect().top-scrollBox.getBoundingClientRect().top);if(d<dist){dist=d;best=i}});currentPage=best;updatePage()},{passive:true});
     document.addEventListener('keydown',e=>{if(!reader.classList.contains('open'))return;if(e.key==='Escape')closeReader();if(e.key==='ArrowDown'||e.key==='PageDown')nextPage();if(e.key==='ArrowUp'||e.key==='PageUp')prevPage()});
     function updateSave(){const saved=JSON.parse(localStorage.getItem('dfn-saved')||'[]');saveBtn.textContent=saved.includes('vol-01')?'♥':'♡';saveBtn.style.color=saved.includes('vol-01')?'#9c634f':'var(--ink)'}
     function toggleSave(){const saved=JSON.parse(localStorage.getItem('dfn-saved')||'[]');const i=saved.indexOf('vol-01');if(i>=0)saved.splice(i,1);else saved.push('vol-01');localStorage.setItem('dfn-saved',JSON.stringify(saved));updateSave()}
     const chips=Array.from(document.querySelectorAll('.chip'));
-    const cards=Array.from(document.querySelectorAll('.issue-card'));
+    let cards=Array.from(document.querySelectorAll('.issue-card'));
     const searchInput=document.getElementById('searchInput');
     let activeFilter='all';
     function filterCards(){const q=searchInput.value.trim().toLowerCase();let visible=0;cards.forEach(card=>{const tags=(card.dataset.tags||'').toLowerCase();const text=card.innerText.toLowerCase();const okTag=activeFilter==='all'||tags.includes(activeFilter.toLowerCase());const okText=!q||text.includes(q)||tags.includes(q);card.style.display=okTag&&okText?'':'none';if(okTag&&okText)visible++});document.getElementById('emptyState').style.display=visible?'none':'block'}
     chips.forEach(chip=>chip.addEventListener('click',()=>{chips.forEach(c=>c.classList.remove('active'));chip.classList.add('active');activeFilter=chip.dataset.filter;filterCards()}));
     searchInput.addEventListener('input',filterCards);
+
+    // The archive is data driven: future issues are added without rewriting older pages.
+    async function loadIssues(){
+      try {
+        const res=await fetch('./issues.json',{cache:'no-cache'});if(!res.ok)return;
+        const issues=(await res.json()).filter(i=>i&&typeof i.id==='string'&&typeof i.title==='string'&&typeof i.url==='string').sort((a,b)=>b.number-a.number);
+        if(!issues.length)return;
+        const grid=document.getElementById('issueGrid');grid.replaceChildren();
+        for(const issue of issues){
+          const card=document.createElement('article');card.className='issue-card';card.dataset.tags=(issue.tags||[]).join(' ')+' '+(issue.keywords||'');
+          const link=document.createElement('a');link.style.display='block';link.href=issue.id==='vol-01'?'#vol-01':issue.url;
+          if(issue.id==='vol-01')link.addEventListener('click',e=>{e.preventDefault();openFirstIssue()});
+          const cover=document.createElement('div');cover.className='issue-cover';
+          if(issue.cover){const img=document.createElement('img');img.src=issue.cover;img.alt=issue.title;img.loading='lazy';cover.append(img)}
+          const label=document.createElement('span');label.className='issue-cover-label';label.textContent='VOL. '+String(issue.number).padStart(2,'0');cover.append(label);
+          const info=document.createElement('div');info.className='issue-info';const left=document.createElement('div');const strong=document.createElement('strong');strong.textContent='VOL. '+String(issue.number).padStart(2,'0');const small=document.createElement('small');small.textContent=issue.title;left.append(strong,small);const date=document.createElement('small');date.textContent=issue.date||'';info.append(left,date);link.append(cover,info);card.append(link);grid.append(card);
+        }
+        cards=Array.from(grid.querySelectorAll('.issue-card'));filterCards();
+        window.latestIssue=issues[0];
+        if(issues[0].id!=='vol-01'){
+          const i=issues[0];document.querySelector('.feature-copy .issue-no').textContent='VOL. '+String(i.number).padStart(2,'0')+' / '+i.date;
+          document.querySelector('.feature-copy h3').textContent=i.title;document.querySelector('.feature-copy p').textContent=i.summary||i.subtitle||'';
+          document.querySelector('.feature-copy .meta-row').textContent=i.pages+' PAGES / '+(i.tags||[]).join(' · ');
+          document.querySelector('#latest .section-note').textContent=i.date+' · '+i.pages+'页视觉精选';
+          if(i.cover){document.querySelector('.featured-image img').src=i.cover;document.querySelector('.featured-image img').alt=i.title;document.querySelector('.hero img').src=i.cover;document.querySelector('.hero img').alt=i.title}
+          document.querySelector('.image-label').textContent='COVER STORY · VOL. '+String(i.number).padStart(2,'0');
+          document.querySelector('.hero .eyebrow').textContent='A WEEKLY VISUAL JOURNAL · VOL.'+String(i.number).padStart(2,'0');
+          const m=document.querySelectorAll('.hero-meta span');m[0].textContent=i.date;m[1].textContent='ISSUE '+String(i.number).padStart(3,'0');
+        }
+      } catch(e){console.warn('Archive unavailable, using first issue',e)}
+    }
+    const photo=document.createElement('dialog');photo.className='photo-view';photo.innerHTML='<img alt=""><button aria-label="关闭图片">×</button>';document.body.append(photo);
+    photo.querySelector('button').addEventListener('click',()=>photo.close());
+    photo.addEventListener('click',e=>{if(e.target===photo.querySelector('img'))photo.close()});
+    document.querySelectorAll('.mag-page img').forEach(img=>{img.addEventListener('click',()=>{if(!img.naturalWidth)return;photo.querySelector('img').src=img.currentSrc||img.src;photo.querySelector('img').alt=img.alt;photo.showModal()})});
+    document.querySelectorAll('img').forEach(img=>img.addEventListener('error',()=>{img.style.opacity='0';img.parentElement.style.backgroundColor='#e9e2d6'}));
+    loadIssues();if(location.hash==='#vol-01')openFirstIssue();
   </script>
 </body>
 </html>
