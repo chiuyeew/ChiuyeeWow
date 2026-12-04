@@ -177,6 +177,53 @@
       .brand{gap:8px;font-size:11px}
       .hero h1{font-size:clamp(43px,13vw,58px)}
     }
+
+    /* Editorial bookshelf */
+    .archive{padding:0 0 70px}
+    .archive .section-head{align-items:center}
+    .shelf-nav{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:10px;white-space:nowrap}
+    .shelf-nav button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:50%;width:31px;height:31px;font-size:23px;line-height:1}
+    .shelf-nav button:hover{border-color:var(--gold);color:var(--gold)}
+    .archive-grid{display:flex;flex-wrap:nowrap;gap:24px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scroll-padding-inline:14px;padding:20px 14px 16px;align-items:flex-start;position:relative;background:linear-gradient(180deg,#eee8de 0%,#f4f0e8 78%,#e2d6c4 78.4%,#d4c2a8 79.1%,#e8decf 80%,#f3efe7 84%);scrollbar-width:thin;scrollbar-color:var(--gold2) transparent}
+    .archive-grid .issue-card{flex:0 0 clamp(148px,17vw,205px);min-width:0;scroll-snap-align:start;background:transparent;border:0;padding:0;box-shadow:none}
+    .archive-grid .issue-card:hover{transform:none;box-shadow:none}
+    .archive-grid .issue-cover{aspect-ratio:9/16;border-radius:2px 4px 4px 2px;box-shadow:4px 7px 12px #382b2026,1px 2px 3px #382b2033}
+    .archive-grid .issue-cover:before{content:"";position:absolute;inset:0 auto 0 0;width:9px;background:linear-gradient(90deg,#0005,#fff3,#0001,transparent);z-index:2;pointer-events:none}
+    .archive-grid .issue-cover-label{font-size:17px;left:12px;bottom:12px}
+    .archive-grid .issue-info{padding:12px 0 5px;gap:5px}
+    .archive-grid .issue-info strong{font-size:17px}
+    .archive-grid .issue-info small{font-size:10px;line-height:1.45;overflow-wrap:anywhere}
+    .shelf-foot{display:flex;justify-content:space-between;font-size:9px;letter-spacing:.13em;color:var(--muted);margin-top:12px}
+    /* A horizontal, one-page-at-a-time reader. Each leaf can scroll vertically when necessary. */
+    .reader{height:100dvh;overflow:hidden}
+    .reader-scroll{display:flex;flex-direction:row;align-items:stretch;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;inset:calc(58px + env(safe-area-inset-top, 0px)) 0 calc(49px + env(safe-area-inset-bottom, 0px));scroll-behavior:auto;background:#e8e1d6}
+    .reader-scroll::-webkit-scrollbar{display:none}
+    .reader-scroll .mag-page{flex:0 0 100%;width:100%;max-width:none;height:100%;min-height:0;scroll-snap-align:start;scroll-snap-stop:always;margin:0;overflow:auto;overscroll-behavior-y:contain;box-shadow:inset -1px 0 #d1c4b2;position:relative;display:block}
+    .mag-page .page-inner{min-height:100%;max-width:760px;margin:0 auto;display:flex;flex-direction:column;padding-bottom:26px}
+    .reader-scroll .page-cover{height:100%;min-height:0;overflow:hidden}
+    .reader-scroll .page-cover .cover-content{max-width:650px}
+    .reader-controls{display:flex;align-items:center;justify-content:center;gap:16px;position:absolute;left:0;right:0;bottom:0;height:calc(49px + env(safe-area-inset-bottom, 0px));padding:0 12px env(safe-area-inset-bottom, 0px);background:var(--paper);border-top:1px solid var(--line)}
+    .reader-controls button{width:31px;height:31px;line-height:1;font-size:23px;display:grid;place-items:center}
+    .reader-controls button:disabled{opacity:.3;cursor:default}
+    .page-dots{display:flex;align-items:center;gap:9px}
+    .reader-controls .page-dots button{border:0;padding:0;width:9px;height:9px;border-radius:50%;background:#d7cbbb;box-shadow:none}
+    .reader-controls .page-dots button.active{background:var(--gold);transform:scale(1.18)}
+    .reader-hint{bottom:calc(60px + env(safe-area-inset-bottom, 0px))}
+    @media(min-width:701px){
+      .reader-scroll .mag-page{background-color:var(--paper)}
+      .reader-scroll .page-cover img{object-position:center}
+    }
+    @media(max-width:700px){
+      .archive{padding-bottom:52px}
+      .archive-grid{gap:17px;margin:0 -4px;padding:14px 10px 12px}
+      .archive-grid .issue-card{flex-basis:clamp(126px,39vw,175px)}
+      .shelf-nav{gap:5px}
+      .shelf-nav button{width:27px;height:27px;font-size:20px}
+      .shelf-nav span{font-size:9px}
+      .reader-scroll{inset:calc(52px + env(safe-area-inset-top, 0px)) 0 calc(49px + env(safe-area-inset-bottom, 0px))}
+      .mag-page .page-inner{padding:20px 20px 25px}
+      .reader-scroll .page-cover .cover-content{bottom:7%}
+    }
   </style>
 </head>
 <body>
@@ -184,7 +231,7 @@
     <header class="topbar">
       <a class="brand" href="#" aria-label="DESIGN FIELD NOTES 首页"><span class="brand-mark">D</span><span>DESIGN FIELD NOTES</span></a>
       <nav class="nav" aria-label="主导航">
-        <a href="#latest">LATEST</a><a href="#archive">ARCHIVE</a><a href="#topics">INDEX</a>
+        <a href="#archive">ARCHIVE</a><a href="#latest">LATEST</a><a href="#topics">INDEX</a>
       </nav>
       <div class="top-note">COMMERCIAL SPACE / VISUAL JOURNAL</div>
     </header>
@@ -197,6 +244,26 @@
         <p class="hero-desc">记录值得收藏的商业美陈、品牌快闪、互动装置与材料工艺。以图像阅读空间，以案例寻找灵感。</p>
         <div class="hero-meta"><span>2026 / 12 / 04</span><span>ISSUE 001</span><button class="line-button" onclick="openReader()">阅读本期杂志　↗</button></div>
       </div>
+    </section>
+
+    <section id="archive" class="archive">
+      <div class="section-head">
+        <div><div class="section-kicker">THE ARCHIVE</div><h2>历史期刊</h2></div>
+        <div class="shelf-nav"><span>左右滑动浏览</span><button type="button" aria-label="向左浏览书架" onclick="moveShelf(-1)">‹</button><button type="button" aria-label="向右浏览书架" onclick="moveShelf(1)">›</button></div>
+      </div>
+      <div class="archive-grid" id="issueGrid" tabindex="0" aria-label="可横向滑动的历史期刊书架">
+        <article class="issue-card" data-tags="半透材质 灯光 品牌快闪 商业美陈 新中式">
+          <button style="display:block;width:100%;padding:0;border:0;background:none;text-align:left" onclick="openFirstIssue()" aria-label="打开第一期杂志">
+            <div class="issue-cover">
+              <img src="https://cdn.sanity.io/images/5azy6oei/production/c9064417fa5af14a8e4c7987813dbfce7ac35304-9504x6336.jpg?fm=jpg&q=80&w=700" alt="半透发光空间封面" loading="lazy">
+              <span class="issue-cover-label">01 / LIGHT AS SPACE</span>
+            </div>
+            <div class="issue-info"><div><strong>VOL. 01</strong><small>让光成为空间的材料</small></div><small>2026.12</small></div>
+          </button>
+        </article>
+        
+      </div>
+      <div class="shelf-foot"><span id="shelfCount">01 ISSUE</span><span>THE COLLECTION / 每周收藏</span></div><div class="empty-state" id="emptyState">没有找到匹配的期刊。</div>
     </section>
 
     <section id="latest">
@@ -217,31 +284,6 @@
           <button class="solid-button" onclick="openReader()">打开电子杂志　↗</button>
         </div>
       </div>
-    </section>
-
-    <section id="archive" class="archive">
-      <div class="section-head">
-        <div><div class="section-kicker">THE ARCHIVE</div><h2>期刊档案</h2></div>
-        <div class="section-note">每周更新 · 历史期刊持续保留</div>
-      </div>
-      <div class="archive-grid" id="issueGrid">
-        <article class="issue-card" data-tags="半透材质 灯光 品牌快闪 商业美陈 新中式">
-          <button style="display:block;width:100%;padding:0;border:0;background:none;text-align:left" onclick="openFirstIssue()" aria-label="打开第一期杂志">
-            <div class="issue-cover">
-              <img src="https://cdn.sanity.io/images/5azy6oei/production/c9064417fa5af14a8e4c7987813dbfce7ac35304-9504x6336.jpg?fm=jpg&q=80&w=700" alt="半透发光空间封面" loading="lazy">
-              <span class="issue-cover-label">01 / LIGHT AS SPACE</span>
-            </div>
-            <div class="issue-info"><div><strong>VOL. 01</strong><small>让光成为空间的材料</small></div><small>2026.12</small></div>
-          </button>
-        </article>
-        <article class="issue-card" data-tags="待更新">
-          <div class="issue-cover" style="display:grid;place-items:center;background:linear-gradient(145deg,#e7dfd2,#f8f5ef)">
-            <div style="text-align:center;color:#9a896f"><div style="font:italic 42px Georgia">02</div><div style="font-size:9px;letter-spacing:.2em;margin-top:10px">COMING NEXT</div></div>
-          </div>
-          <div class="issue-info"><div><strong>VOL. 02</strong><small>下一期 · 每周更新</small></div><small>—</small></div>
-        </article>
-      </div>
-      <div class="empty-state" id="emptyState">没有找到匹配的期刊。</div>
     </section>
 
     <section id="topics" class="topic-area">
@@ -379,8 +421,8 @@
         </div>
       </section>
     </div>
-    <div class="reader-hint" id="readerHint">向上滑动 · 翻阅下一页</div>
-    <div class="reader-controls"><button onclick="prevPage()" aria-label="上一页">↑</button><button onclick="nextPage()" aria-label="下一页">↓</button></div>
+    <div class="reader-hint" id="readerHint">向左滑动 · 翻阅下一页</div>
+    <div class="reader-controls"><button id="prevPageBtn" onclick="prevPage()" aria-label="上一页">‹</button><div id="pageDots" class="page-dots" aria-label="选择页码"></div><button id="nextPageBtn" onclick="nextPage()" aria-label="下一页">›</button></div>
   </div>
 
   <script>
@@ -391,21 +433,25 @@
     const saveBtn = document.getElementById('saveBtn');
     let currentPage = 0;
     function openReader(){if(window.latestIssue && window.latestIssue.id!=='vol-01'){location.href=window.latestIssue.url;return;}openFirstIssue()}
-    function openFirstIssue(){reader.classList.add('open');reader.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';scrollBox.scrollTop=0;currentPage=0;updatePage();updateSave();setTimeout(()=>document.getElementById('readerHint').style.opacity='1',100);setTimeout(()=>document.getElementById('readerHint').style.opacity='0',2600)}
+    function openFirstIssue(){reader.classList.add('open');reader.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';scrollBox.scrollLeft=0;pages.forEach(p=>p.scrollTop=0);currentPage=0;updatePage();updateSave();setTimeout(()=>document.getElementById('readerHint').style.opacity='1',100);setTimeout(()=>document.getElementById('readerHint').style.opacity='0',2600)}
     function closeReader(){reader.classList.remove('open');reader.setAttribute('aria-hidden','true');document.body.style.overflow='';}
-    function updatePage(){pageCount.textContent=String(currentPage+1).padStart(2,'0')+' / '+String(pages.length).padStart(2,'0')}
-    function goToPage(i){currentPage=Math.max(0,Math.min(pages.length-1,i));pages[currentPage].scrollIntoView({behavior:'smooth',block:'start'});updatePage()}
+    const dots=document.getElementById('pageDots');
+    pages.forEach((p,i)=>{const btn=document.createElement('button');btn.type='button';btn.setAttribute('aria-label','第'+(i+1)+'页');btn.addEventListener('click',()=>goToPage(i));dots.append(btn)});
+    function updatePage(){pageCount.textContent=String(currentPage+1).padStart(2,'0')+' / '+String(pages.length).padStart(2,'0');Array.from(dots.children).forEach((b,i)=>{b.classList.toggle('active',i===currentPage);if(i===currentPage)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});document.getElementById('prevPageBtn').disabled=currentPage===0;document.getElementById('nextPageBtn').disabled=currentPage===pages.length-1}
+    function goToPage(i){currentPage=Math.max(0,Math.min(pages.length-1,i));scrollBox.scrollTo({left:currentPage*scrollBox.clientWidth,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});updatePage()}
     function nextPage(){goToPage(currentPage+1)}
     function prevPage(){goToPage(currentPage-1)}
-    scrollBox.addEventListener('scroll',()=>{let best=0,dist=Infinity;pages.forEach((p,i)=>{const d=Math.abs(p.getBoundingClientRect().top-scrollBox.getBoundingClientRect().top);if(d<dist){dist=d;best=i}});currentPage=best;updatePage()},{passive:true});
-    document.addEventListener('keydown',e=>{if(!reader.classList.contains('open'))return;if(e.key==='Escape')closeReader();if(e.key==='ArrowDown'||e.key==='PageDown')nextPage();if(e.key==='ArrowUp'||e.key==='PageUp')prevPage()});
+    scrollBox.addEventListener('scroll',()=>{const w=scrollBox.clientWidth;if(w){currentPage=Math.max(0,Math.min(pages.length-1,Math.round(scrollBox.scrollLeft/w)));updatePage()}},{passive:true});
+    window.addEventListener('resize',()=>{if(reader.classList.contains('open'))scrollBox.scrollTo({left:currentPage*scrollBox.clientWidth,behavior:'instant'})});
+    document.addEventListener('keydown',e=>{if(!reader.classList.contains('open')||document.querySelector('.photo-view[open]'))return;if(e.key==='Escape')closeReader();if(e.key==='ArrowRight'){e.preventDefault();nextPage()}if(e.key==='ArrowLeft'){e.preventDefault();prevPage()}});
+    function moveShelf(direction){const grid=document.getElementById('issueGrid');grid.scrollBy({left:direction*Math.max(140,grid.clientWidth*.72),behavior:'smooth'})}
     function updateSave(){const saved=JSON.parse(localStorage.getItem('dfn-saved')||'[]');saveBtn.textContent=saved.includes('vol-01')?'♥':'♡';saveBtn.style.color=saved.includes('vol-01')?'#9c634f':'var(--ink)'}
     function toggleSave(){const saved=JSON.parse(localStorage.getItem('dfn-saved')||'[]');const i=saved.indexOf('vol-01');if(i>=0)saved.splice(i,1);else saved.push('vol-01');localStorage.setItem('dfn-saved',JSON.stringify(saved));updateSave()}
     const chips=Array.from(document.querySelectorAll('.chip'));
     let cards=Array.from(document.querySelectorAll('.issue-card'));
     const searchInput=document.getElementById('searchInput');
     let activeFilter='all';
-    function filterCards(){const q=searchInput.value.trim().toLowerCase();let visible=0;cards.forEach(card=>{const tags=(card.dataset.tags||'').toLowerCase();const text=card.innerText.toLowerCase();const okTag=activeFilter==='all'||tags.includes(activeFilter.toLowerCase());const okText=!q||text.includes(q)||tags.includes(q);card.style.display=okTag&&okText?'':'none';if(okTag&&okText)visible++});document.getElementById('emptyState').style.display=visible?'none':'block'}
+    function filterCards(){const q=searchInput.value.trim().toLowerCase();let visible=0;cards.forEach(card=>{const tags=(card.dataset.tags||'').toLowerCase();const text=card.innerText.toLowerCase();const okTag=activeFilter==='all'||tags.includes(activeFilter.toLowerCase());const okText=!q||text.includes(q)||tags.includes(q);card.style.display=okTag&&okText?'':'none';if(okTag&&okText)visible++});document.getElementById('emptyState').style.display=visible?'none':'block';document.getElementById('issueGrid').scrollLeft=0}
     chips.forEach(chip=>chip.addEventListener('click',()=>{chips.forEach(c=>c.classList.remove('active'));chip.classList.add('active');activeFilter=chip.dataset.filter;filterCards()}));
     searchInput.addEventListener('input',filterCards);
 
@@ -425,7 +471,7 @@
           const label=document.createElement('span');label.className='issue-cover-label';label.textContent='VOL. '+String(issue.number).padStart(2,'0');cover.append(label);
           const info=document.createElement('div');info.className='issue-info';const left=document.createElement('div');const strong=document.createElement('strong');strong.textContent='VOL. '+String(issue.number).padStart(2,'0');const small=document.createElement('small');small.textContent=issue.title;left.append(strong,small);const date=document.createElement('small');date.textContent=issue.date||'';info.append(left,date);link.append(cover,info);card.append(link);grid.append(card);
         }
-        cards=Array.from(grid.querySelectorAll('.issue-card'));filterCards();
+        cards=Array.from(grid.querySelectorAll('.issue-card'));document.getElementById('shelfCount').textContent=String(issues.length).padStart(2,'0')+(issues.length===1?' ISSUE':' ISSUES');filterCards();
         window.latestIssue=issues[0];
         if(issues[0].id!=='vol-01'){
           const i=issues[0];document.querySelector('.feature-copy .issue-no').textContent='VOL. '+String(i.number).padStart(2,'0')+' / '+i.date;
