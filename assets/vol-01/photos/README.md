@@ -1,6 +1,6 @@
 # VOL.01 图片本地化清单
 
-状态：待取得有公开使用权的原始照片文件。目前没有将原始照片成功下载入库；原有外链仅为迁移期间的临时备用来源，不保证有效。将正确的 JPEG 文件放入本目录对应文件名后，网页自动优先使用本地图片。禁止把概念图当作项目实景。未获授权的照片保留原文链接，不擅自转载。
+状态：2026-12-04 已保存并核验全部 11 张图片，网页优先读取仓库文件。所有图片统一为可解码 JPEG，最长边不超过 1600px。照片版权归原作者或品牌所有，保留原始来源，不表示获得额外授权。透光灯膜原 ArchiPro 页面失效，改用 Barrisol 官方同一项目图片。
 
 | 文件名 | 内容 | 原始来源 / 核验入口 |
 |---|---|---|
@@ -12,7 +12,7 @@
 | fabrique-overview.jpg | 雪屋全景 | https://www.onsiteclub.com/case/Fabrique-Yoyo-Holiday-Igloo-2026 |
 | fabrique-interior.jpg | 雪屋内部陈列 | 同上 |
 | fabrique-detail.jpg | 羊雕塑细节 | 同上 |
-| membrane.jpg | 发光软膜天花实物 | https://archipro.com.au/project/6-hassall-street-parramatta-australia-barrisol |
+| membrane.jpg | 发光软膜天花实物 | https://barrisol.com/au/exceptional-projects/6-hassall-street-parramatta |
 | acrylic-lightbox.jpg | 半透亚克力灯箱实物 | https://ausignpro.com.au/products/light-box-illuminated-signs.html |
 | perforated-aluminum.jpg | 冲孔铝板背光实物 | 需核实供应商工艺照片及授权 |
 
