@@ -1,5 +1,25 @@
 [
   {
+    "id": "vol-02",
+    "number": 2,
+    "date": "2026-12-07",
+    "title": "让材料成为空间体验",
+    "subtitle": "半透表皮、金属表面与垂直空间",
+    "summary": "从半透零售空间、品牌体验到中庭吊挂装置，整理材料、灯光、互动和落地限制。",
+    "cover": "assets/vol-02/cover.svg",
+    "url": "vol-02/",
+    "pages": 5,
+    "tags": [
+      "半透材质",
+      "灯光",
+      "品牌快闪",
+      "商业美陈",
+      "互动装置",
+      "金属表面"
+    ],
+    "keywords": "beU FOREVERMARK YSL 深圳大悦城 LINE FRIENDS Pingu GUINNESS PC板 亚克力 拉丝不锈钢 中庭吊挂"
+  },
+  {
     "id": "vol-01",
     "number": 1,
     "date": "2026-12-04",
