@@ -1,12 +1,29 @@
 [
   {
+    "id": "vol-02",
+    "number": 2,
+    "date": "2026-12-07",
+    "title": "让材料成为空间体验",
+    "subtitle": "半透表皮、垂直空间与参与式互动",
+    "summary": "主案例与六项延伸案例，配原创概念示意及原文索引。",
+    "cover": "assets/vol-02/photos/cover.svg",
+    "url": "vol-02/",
+    "pages": 5,
+    "tags": [
+      "半透材质",
+      "品牌快闪",
+      "互动装置"
+    ],
+    "keywords": "beU YSL FOREVERMARK 星月浮光 LINE FRIENDS Pingu GUINNESS"
+  },
+  {
     "id": "vol-01",
     "number": 1,
     "date": "2026-12-04",
     "title": "让光成为空间的材料",
     "subtitle": "从半透织物到东方空间与节庆体验",
     "summary": "从 OMA × OPPLE 的半透发光展亭，到岭南文化的模块化快闪，再到商场节庆主题空间。",
-    "cover": "https://cdn.sanity.io/images/5azy6oei/production/c9064417fa5af14a8e4c7987813dbfce7ac35304-9504x6336.jpg?fm=jpg&q=80&w=1000",
+    "cover": "assets/vol-01/photos/oma-blue.jpg",
     "url": "#vol-01",
     "pages": 4,
     "tags": [
